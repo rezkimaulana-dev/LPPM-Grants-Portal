@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin LPPM — Manajemen Data Hibah (CRUD)</title>
+  <meta name="description" content="Halaman admin prototipe untuk mengelola data skema hibah LPPM: tambah, edit, hapus, filter, dan ubah status.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Admin Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface-card">
+    <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
+      <div class="flex h-16 items-center justify-between gap-gutter-sm">
+        <a href="admin-hibah.html" class="flex items-center gap-2.5 min-w-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <div class="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-primary leading-none">Admin LPPM</span>
+            <span class="font-label text-label-sm text-on-surface-variant hidden sm:inline">Manajemen Skema Hibah</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="index.html" aria-label="Lihat Portal Publik" class="inline-flex items-center gap-gutter-xs rounded-md border border-outline-variant bg-surface-card px-2.5 sm:px-3 py-2 font-label text-label-lg text-primary hover:bg-surface-subtle shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span class="hidden sm:inline">Lihat Portal Publik</span>
+          </a>
+          <button id="btn-add-grant" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-md bg-primary px-3 sm:px-gutter-md py-2 font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span class="hidden sm:inline">Tambah Hibah</span>
+            <span class="sm:hidden">Tambah</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-lg lg:py-gutter-xl">
+    <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Title -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-accent-text">Master Data &bull; grants</span>
+          <h1 class="font-headline text-headline-lg text-primary">Daftar Skema Hibah</h1>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose">Kelola skema hibah penelitian, pengabdian, dan kolaborasi beserta status penerimaannya.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <span id="admin-count-badge" class="font-label text-label-lg text-on-surface-variant tabular-nums">Memuat data...</span>
+          <button id="admin-reset-filters" type="button" class="inline-flex items-center gap-1.5 rounded-md border border-outline-variant bg-surface-card px-3 py-1.5 font-label text-label-sm text-on-surface-variant hover:bg-surface-subtle hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+            Reset Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Metric Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Total Skema</span>
+          <span id="stat-total" class="font-headline text-headline-md text-primary tabular-nums">0</span>
+        </div>
+        <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Status Buka</span>
+          <span id="stat-open" class="font-headline text-headline-md text-accent-text tabular-nums">0</span>
+        </div>
+        <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Dalam Review</span>
+          <span id="stat-review" class="font-headline text-headline-md text-warning tabular-nums">0</span>
+        </div>
+        <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Ditutup</span>
+          <span id="stat-closed" class="font-headline text-headline-md text-on-surface-variant tabular-nums">0</span>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-end">
+          <div class="lg:col-span-2 min-w-0">
+            <label for="admin-filter-scheme" class="mb-1 block font-label text-label-sm text-on-surface-variant">Jenis Hibah</label>
+            <select id="admin-filter-scheme" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-label text-label-lg text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+              <option value="all">Semua jenis</option>
+              <option value="penelitian">Penelitian</option>
+              <option value="pengabdian">Pengabdian</option>
+              <option value="kolaborasi">Kolaborasi</option>
+            </select>
+          </div>
+          <div class="lg:col-span-3 min-w-0">
+            <label for="admin-filter-funding" class="mb-1 block font-label text-label-sm text-on-surface-variant">Sumber Dana</label>
+            <select id="admin-filter-funding" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-label text-label-lg text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+              <option value="all">Semua sumber dana</option>
+              <option value="internal">Internal LPPM</option>
+              <option value="kemdiktisaintek">Kemdiktisaintek</option>
+              <option value="mitra">Mitra Industri</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2 min-w-0">
+            <label for="admin-filter-status" class="mb-1 block font-label text-label-sm text-on-surface-variant">Status</label>
+            <select id="admin-filter-status" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-label text-label-lg text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+              <option value="all">Semua status</option>
+              <option value="open">Buka</option>
+              <option value="review">Review</option>
+              <option value="closed">Tutup</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-5 min-w-0">
+            <label for="admin-search" class="mb-1 block font-label text-label-sm text-on-surface-variant">Pencarian</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="admin-search" type="search" placeholder="Cari kode, slug, atau nama skema..." class="w-full min-w-0 rounded-md border border-outline-variant bg-surface pl-10 pr-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop CRUD Data Table -->
+      <div id="admin-table-wrap" class="hidden lg:block rounded-lg border border-outline-variant bg-surface-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface">
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Kode</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Skema</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Jenis</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Sumber Dana</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Plafon Dana</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Batas Akhir</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="grants-table-body" class="divide-y divide-outline-variant">
+              <!-- Rows populated by assets/js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Grant Cards -->
+      <div id="admin-card-list" class="lg:hidden flex flex-col gap-gutter-md">
+        <!-- Cards populated by assets/js/admin.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="admin-empty-state" hidden role="status" class="rounded-lg border border-outline-variant bg-surface-card p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">table_rows</span>
+        <p class="font-body text-body-md text-on-surface-variant">Tidak ada data skema hibah yang sesuai dengan pencarian.</p>
+        <button id="admin-empty-reset" type="button" class="inline-flex items-center gap-gutter-xs rounded-md bg-primary px-gutter-md py-2 font-label text-label-lg text-on-primary hover:bg-primary-hover">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+          Reset Filter
+        </button>
+      </div>
+
+      <p class="font-body text-body-md text-on-surface-variant">
+        Catatan prototipe: data awal dimuat dari <span class="font-mono text-mono-sm text-accent-text">assets/js/data.js</span>. Perubahan admin tersimpan sementara di memori peramban dan dipakai untuk pratinjau halaman detail pada tab yang sama.
+      </p>
+
+    </div>
+  </main>
+
+  <!-- Create / Edit Grant Modal -->
+  <div id="crud-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="crud-modal-title">
+    <div id="crud-backdrop" class="fixed inset-0 bg-primary/50"></div>
+    <form id="crud-form" class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl border border-outline-variant bg-surface-card p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <h2 id="crud-modal-title" class="font-headline text-headline-sm text-primary">Tambah Skema Hibah</h2>
+        <button id="crud-close" type="button" aria-label="Tutup form" class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-outline-variant text-primary hover:bg-surface-subtle shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <input type="hidden" id="form-index" value="-1">
+
+      <div id="form-error" hidden role="alert" class="rounded-md border border-error bg-error-container px-gutter-md py-2.5 flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-error shrink-0" aria-hidden="true">error</span>
+        <span id="form-error-text" class="font-body text-body-md text-on-error-container"></span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-on-surface-variant">Kode Skema</span>
+          <input id="form-code" type="text" required maxlength="30" placeholder="HIB-BARU-2027" autocomplete="off" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+        </label>
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-on-surface-variant">Slug URL</span>
+          <input id="form-slug" type="text" required maxlength="80" placeholder="hibah-baru-2027" autocomplete="off" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+          <span class="font-label text-label-sm text-on-surface-variant">Huruf kecil, angka, dan tanda hubung. Dipakai pada tautan detail hibah.</span>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs min-w-0">
+        <span class="font-label text-label-sm text-on-surface-variant">Nama Skema Hibah</span>
+        <input id="form-title" type="text" required maxlength="140" placeholder="Contoh: Hibah Riset Terapan Unggulan" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-on-surface-variant">Jenis Hibah</span>
+          <select id="form-scheme" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+            <option value="penelitian">Penelitian</option>
+            <option value="pengabdian">Pengabdian</option>
+            <option value="kolaborasi">Kolaborasi</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-on-surface-variant">Sumber Dana</span>
+          <select id="form-funding" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+            <option value="internal">Internal LPPM</option>
+            <option value="kemdiktisaintek">Kemdiktisaintek</option>
+            <option value="mitra">Mitra Industri</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-on-surface-variant">Status</span>
+          <select id="form-status" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+            <option value="open">Buka</option>
+            <option value="review">Review</option>
+            <option value="closed">Tutup</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-on-surface-variant">Plafon Dana (Rp)</span>
+          <input id="form-budget" type="number" required min="0" step="1000000" placeholder="150000000" inputmode="numeric" class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+        </label>
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-on-surface-variant">Tanggal Buka</span>
+          <input id="form-open-date" type="date" required class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+        </label>
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-on-surface-variant">Tanggal Tutup</span>
+          <input id="form-close-date" type="date" required class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs min-w-0">
+        <span class="font-label text-label-sm text-on-surface-variant">Ringkasan Skema</span>
+        <textarea id="form-summary" rows="3" required maxlength="600" placeholder="Jelaskan tujuan, fokus, dan luaran utama skema hibah..." class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"></textarea>
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs min-w-0">
+        <span class="font-label text-label-sm text-on-surface-variant">Syarat Kelayakan</span>
+        <textarea id="form-eligibility" rows="4" required placeholder="Satu syarat per baris. Contoh: Status Pengusul: Dosen tetap ber-NIDN/NIDK aktif." class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"></textarea>
+        <span class="font-label text-label-sm text-on-surface-variant">Tulis satu poin per baris. Gunakan format <span class="font-mono text-mono-sm">Judul: Deskripsi</span> agar tampil terstruktur di halaman detail.</span>
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs min-w-0">
+        <span class="font-label text-label-sm text-on-surface-variant">URL Dokumen Panduan</span>
+        <input id="form-document-url" type="text" maxlength="300" placeholder="#dokumen-panduan atau https://..." class="w-full min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+      </label>
+
+      <div class="flex flex-col-reverse sm:flex-row justify-end gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <button id="crud-cancel" type="button" class="inline-flex items-center justify-center rounded-md border border-outline-variant bg-surface-card px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-surface-subtle">Batal</button>
+        <button id="crud-submit" type="submit" class="inline-flex items-center justify-center gap-gutter-xs rounded-md bg-primary px-gutter-lg py-2 font-label text-label-lg text-on-primary hover:bg-primary-hover">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+          <span id="crud-submit-label">Simpan Data</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" hidden class="fixed inset-0 z-[60] flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div id="delete-backdrop" class="fixed inset-0 bg-primary/50"></div>
+    <div class="relative z-10 w-full max-w-md rounded-xl border border-outline-variant bg-surface-card p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-error-container text-error">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h2 id="delete-modal-title" class="font-headline text-headline-sm text-primary">Hapus Skema Hibah</h2>
+          <p id="delete-modal-text" class="font-body text-body-md text-on-surface-variant">Apakah Anda yakin ingin menghapus skema ini?</p>
+        </div>
+      </div>
+      <div class="flex flex-col-reverse sm:flex-row justify-end gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <button id="delete-cancel" type="button" class="inline-flex items-center justify-center rounded-md border border-outline-variant bg-surface-card px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-surface-subtle">Batal</button>
+        <button id="delete-confirm" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-md bg-error px-gutter-lg py-2 font-label text-label-lg text-on-error hover:bg-error/90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Toast -->
+  <div id="admin-toast" hidden role="status" aria-live="polite" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-[70] max-w-md rounded-lg border border-outline-variant bg-primary px-gutter-md py-3 text-on-primary flex items-center gap-gutter-sm shadow-lg">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+    <span id="admin-toast-message" class="font-label text-label-lg">Aksi berhasil diproses.</span>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

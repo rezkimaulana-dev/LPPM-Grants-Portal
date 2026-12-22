@@ -1,0 +1,14 @@
+{
+  "name": "lppm-portal-html-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototipe statis HTML + Tailwind Portal LPPM (Project 21) sebelum implementasi Laravel 13.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "tailwindcss": "^3.4.19"
+  }
+}
