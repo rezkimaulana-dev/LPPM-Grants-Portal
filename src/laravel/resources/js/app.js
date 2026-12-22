@@ -51,4 +51,38 @@ Alpine.data('grantFilter', (config = {}) => ({
     },
 }));
 
+Alpine.data('adminGrantsFilter', (config = {}) => ({
+    scheme: config.initial?.scheme ?? 'all',
+    funding: config.initial?.funding ?? 'all',
+    status: config.initial?.status ?? 'all',
+    query: config.initial?.query ?? '',
+    grants: Array.isArray(config.grants) ? config.grants : [],
+    total: Number(config.totalCount ?? (Array.isArray(config.grants) ? config.grants.length : 0)),
+
+    get filteredGrants() {
+        const query = this.query.trim().toLowerCase();
+
+        return this.grants.filter((grant) => {
+            const matchScheme = this.scheme === 'all' || grant.scheme === this.scheme;
+            const matchFunding = this.funding === 'all' || grant.funding === this.funding;
+            const matchStatus = this.status === 'all' || grant.status === this.status;
+            const matchQuery = !query || String(grant.search || '').includes(query);
+
+            return matchScheme && matchFunding && matchStatus && matchQuery;
+        });
+    },
+
+    get filteredCount() {
+        return this.filteredGrants.length;
+    },
+
+    get totalCount() {
+        return this.total;
+    },
+
+    isVisible(id) {
+        return this.filteredGrants.some((grant) => String(grant.id) === String(id));
+    },
+}));
+
 Alpine.start();
