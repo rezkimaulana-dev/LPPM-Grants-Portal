@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin LPPM — Manajemen Data Hibah (CRUD)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="523971e4e0439f5e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2942',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#011D35',
+        'primary-hover': '#19324B',
+        'accent': '#0D9488',
+        'on-accent': '#00201D',
+        'accent-container': '#F2FFFC',
+        'on-accent-container': '#005049',
+        'accent-text': '#006A61',
+        'accent-badge-bg': '#B3FFF3',
+        'surface': '#F8FAFC',
+        'on-surface': '#181C21',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#181C21',
+        'surface-subtle': '#EFF1F3',
+        'on-surface-variant': '#43474D',
+        'outline': '#74777E',
+        'outline-variant': '#E0E2EA',
+        'success': '#006A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#B3FFF3',
+        'on-success-container': '#003732',
+        'warning': '#795830',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#452B07',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Admin Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface-card">
+    <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
+      <div class="flex h-16 items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary leading-none">Admin LPPM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hidden sm:inline">Manajemen Skema Hibah</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../portal-lppm/PortalLPPM.html" aria-label="Lihat Portal Publik" class="inline-flex items-center gap-gutter-xs rounded-md border border-outline-variant bg-surface-card px-2.5 sm:px-3 py-2 font-label text-label-lg text-primary hover:bg-surface-subtle shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span class="hidden sm:inline">Lihat Portal Publik</span>
+          </a>
+          <button id="btn-add-grant" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-md bg-primary px-3 sm:px-gutter-md py-2 text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah Hibah</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-lg lg:py-gutter-xl">
+    <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Title & Blade/Alpine Structure Note -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-text">Master Data • grants</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">Daftar Skema Hibah</h1>
+        </div>
+        <span id="admin-count-badge" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant tabular-nums">Total: 6 skema</span>
+      </div>
+
+      <!-- Summary Metric Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total Skema</span>
+          <span id="stat-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">6</span>
+        </div>
+        <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Status Buka</span>
+          <span id="stat-open" data-design-text-token="headline-md" class="font-headline text-headline-md text-accent-text tabular-nums">3</span>
+        </div>
+        <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Dalam Review</span>
+          <span id="stat-review" data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">2</span>
+        </div>
+        <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ditutup</span>
+          <span id="stat-closed" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-variant tabular-nums">1</span>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="rounded-lg border border-outline-variant bg-surface-card p-gutter-md flex flex-col md:flex-row items-stretch md:items-center justify-between gap-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm md:w-96">
+          <div>
+            <label for="admin-filter-cat" class="sr-only">Filter Kategori</label>
+            <select id="admin-filter-cat" class="w-full rounded-md border border-outline-variant bg-surface px-3 py-2 font-label text-label-lg text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+              <option value="Semua">Kategori: Semua</option>
+              <option value="Penelitian">Kategori: Penelitian</option>
+              <option value="Pengabdian">Kategori: Pengabdian</option>
+              <option value="Kolaborasi">Kategori: Kolaborasi</option>
+            </select>
+          </div>
+          <div>
+            <label for="admin-filter-status" class="sr-only">Filter Status</label>
+            <select id="admin-filter-status" class="w-full rounded-md border border-outline-variant bg-surface px-3 py-2 font-label text-label-lg text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+              <option value="Semua">Status: Semua</option>
+              <option value="Buka">Status: Buka</option>
+              <option value="Review">Status: Review</option>
+              <option value="Tutup">Status: Tutup</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="md:w-80">
+          <label for="admin-search" class="sr-only">Cari data hibah</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="admin-search" type="search" placeholder="Cari kode atau nama skema..." class="w-full rounded-md border border-outline-variant bg-surface pl-10 pr-gutter-md py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+          </div>
+        </div>
+      </div>
+
+      <!-- CRUD Data Table Container -->
+      <div class="rounded-lg border border-outline-variant bg-surface-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface">
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Kode</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Skema</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Kategori</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Plafon Dana</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Batas Akhir</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="grants-table-body" class="divide-y divide-outline-variant">
+              <!-- Rows populated by JS (Alpine x-for equivalent) -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="table-empty-state" hidden class="p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">table_rows</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tidak ada data skema hibah yang sesuai dengan pencarian.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Create / Edit Grant Modal (Alpine x-show equivalent) -->
+  <div id="crud-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="crud-modal-title">
+    <div id="crud-backdrop" class="fixed inset-0 bg-primary/50"></div>
+    <form id="crud-form" class="relative z-10 w-full max-w-lg rounded-xl border border-outline-variant bg-surface-card p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+        <h2 id="crud-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Tambah Skema Hibah</h2>
+        <button id="crud-close" type="button" aria-label="Tutup form" class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-outline-variant text-primary hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <input type="hidden" id="form-index" value="-1">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kode Skema</span>
+          <input id="form-code" type="text" required placeholder="HIB-RUPT-2027" class="rounded-md border border-outline-variant bg-surface px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kategori</span>
+          <select id="form-cat" class="rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+            <option value="Penelitian">Penelitian</option>
+            <option value="Pengabdian">Pengabdian</option>
+            <option value="Kolaborasi">Kolaborasi</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nama Skema Hibah</span>
+        <input id="form-title" type="text" required placeholder="Contoh: Hibah Riset Unggulan Perguruan Tinggi" class="rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Plafon Dana</span>
+          <input id="form-budget" type="text" required placeholder="Rp 150.000.000" class="rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Batas Akhir</span>
+          <input id="form-deadline" type="text" required placeholder="28 Feb 2027" class="rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Status</span>
+          <select id="form-status" class="rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+            <option value="Buka">Buka</option>
+            <option value="Review">Review</option>
+            <option value="Tutup">Tutup</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="flex justify-end gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <button id="crud-cancel" type="button" class="rounded-md border border-outline-variant bg-surface-card px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-surface-subtle">Batal</button>
+        <button type="submit" class="rounded-md bg-primary px-gutter-lg py-2 font-label text-label-lg text-on-primary hover:bg-primary-hover">Simpan Data</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      var grants = [
+        { code: 'HIB-RUPT-2027', title: 'Hibah Riset Unggulan Perguruan Tinggi', cat: 'Penelitian', budget: 'Rp 150.000.000', deadline: '28 Feb 2027', status: 'Buka' },
+        { code: 'HIB-PKM-2027', title: 'Program Kemitraan Masyarakat & UMKM', cat: 'Pengabdian', budget: 'Rp 65.000.000', deadline: '15 Mar 2027', status: 'Buka' },
+        { code: 'HIB-KRIN-2027', title: 'Hibah Konsorsium Riset Industri Nasional', cat: 'Kolaborasi', budget: 'Rp 250.000.000', deadline: '31 Mar 2027', status: 'Buka' },
+        { code: 'HIB-RDP-2027', title: 'Riset Dasar Dosen Pemula (RDP)', cat: 'Penelitian', budget: 'Rp 35.000.000', deadline: '10 Jan 2027', status: 'Review' },
+        { code: 'HIB-ASEAN-2027', title: 'Kolaborasi Riset Internasional ASEAN', cat: 'Kolaborasi', budget: 'Rp 180.000.000', deadline: '05 Jan 2027', status: 'Review' },
+        { code: 'HIB-KKN-2026', title: 'KKN Tematik Ketahanan Pangan & Lingkungan', cat: 'Pengabdian', budget: 'Rp 45.000.000', deadline: '20 Nov 2026', status: 'Tutup' }
+      ];
+
+      var tbody = document.getElementById('grants-table-body');
+      var emptyState = document.getElementById('table-empty-state');
+      var filterCat = document.getElementById('admin-filter-cat');
+      var filterStatus = document.getElementById('admin-filter-status');
+      var searchInput = document.getElementById('admin-search');
+      var countBadge = document.getElementById('admin-count-badge');
+
+      var statTotal = document.getElementById('stat-total');
+      var statOpen = document.getElementById('stat-open');
+      var statReview = document.getElementById('stat-review');
+      var statClosed = document.getElementById('stat-closed');
+
+      function statusBadgeClass(status) {
+        if (status === 'Buka') return 'bg-success-container text-on-success-container';
+        if (status === 'Review') return 'bg-warning-container text-on-warning-container';
+        return 'bg-surface-subtle text-on-surface-variant';
+      }
+
+      function catBadgeClass(cat) {
+        if (cat === 'Pengabdian') return 'bg-accent-container text-on-accent-container';
+        return 'bg-primary-container text-on-primary-container';
+      }
+
+      function updateStats() {
+        statTotal.textContent = String(grants.length);
+        statOpen.textContent = String(grants.filter(function (g) { return g.status === 'Buka'; }).length);
+        statReview.textContent = String(grants.filter(function (g) { return g.status === 'Review'; }).length);
+        statClosed.textContent = String(grants.filter(function (g) { return g.status === 'Tutup'; }).length);
+      }
+
+      function renderTable() {
+        var cat = filterCat.value;
+        var st = filterStatus.value;
+        var q = (searchInput.value || '').trim().toLowerCase();
+
+        var filtered = grants.map(function (item, idx) {
+          return { item: item, idx: idx };
+        }).filter(function (entry) {
+          var g = entry.item;
+          var mCat = cat === 'Semua' || g.cat === cat;
+          var mSt = st === 'Semua' || g.status === st;
+          var mQ = !q || g.title.toLowerCase().indexOf(q) !== -1 || g.code.toLowerCase().indexOf(q) !== -1;
+          return mCat && mSt && mQ;
+        });
+
+        countBadge.textContent = 'Menampilkan ' + filtered.length + ' dari ' + grants.length + ' skema';
+        emptyState.hidden = filtered.length > 0;
+
+        tbody.innerHTML = filtered.map(function (entry) {
+          var g = entry.item;
+          var idx = entry.idx;
+          return '<tr class="hover:bg-surface transition-colors duration-state-change ease-state-change">' +
+            '<td class="px-gutter-md py-3.5 whitespace-nowrap font-mono text-mono-sm text-accent-text">' + g.code + '</td>' +
+            '<td class="px-gutter-md py-3.5 font-title text-title-md text-primary">' + g.title + '</td>' +
+            '<td class="px-gutter-md py-3.5 whitespace-nowrap"><span class="inline-flex rounded-full px-2.5 py-0.5 font-label text-label-sm ' + catBadgeClass(g.cat) + '">' + g.cat + '</span></td>' +
+            '<td class="px-gutter-md py-3.5 whitespace-nowrap font-label text-label-lg text-primary tabular-nums">' + g.budget + '</td>' +
+            '<td class="px-gutter-md py-3.5 whitespace-nowrap font-body text-body-md text-on-surface-variant tabular-nums">' + g.deadline + '</td>' +
+            '<td class="px-gutter-md py-3.5 whitespace-nowrap"><span class="inline-flex rounded-full px-2.5 py-0.5 font-label text-label-sm ' + statusBadgeClass(g.status) + '">' + g.status + '</span></td>' +
+            '<td class="px-gutter-md py-3.5 whitespace-nowrap text-right">' +
+              '<div class="inline-flex items-center gap-gutter-xs">' +
+                '<a href="../detail-hibah/DetailHibah.html" aria-label="Lihat detail ' + g.title + '" class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-outline-variant bg-surface-card text-primary hover:bg-primary-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></a>' +
+                '<button type="button" data-edit="' + idx + '" aria-label="Edit ' + g.title + '" class="btn-edit inline-flex h-8 w-8 items-center justify-center rounded-md border border-outline-variant bg-surface-card text-primary hover:bg-primary-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>' +
+                '<button type="button" data-delete="' + idx + '" aria-label="Hapus ' + g.title + '" class="btn-delete inline-flex h-8 w-8 items-center justify-center rounded-md border border-outline-variant bg-surface-card text-error hover:bg-error-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        document.querySelectorAll('.btn-edit').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openFormModal(parseInt(btn.getAttribute('data-edit'), 10));
+          });
+        });
+
+        document.querySelectorAll('.btn-delete').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-delete'), 10);
+            grants.splice(idx, 1);
+            updateStats();
+            renderTable();
+          });
+        });
+      }
+
+      var modal = document.getElementById('crud-modal');
+      var modalTitle = document.getElementById('crud-modal-title');
+      var form = document.getElementById('crud-form');
+      var formIdx = document.getElementById('form-index');
+      var formCode = document.getElementById('form-code');
+      var formCat = document.getElementById('form-cat');
+      var formTitle = document.getElementById('form-title');
+      var formBudget = document.getElementById('form-budget');
+      var formDeadline = document.getElementById('form-deadline');
+      var formStatus = document.getElementById('form-status');
+
+      function openFormModal(idx) {
+        formIdx.value = String(idx);
+        if (idx >= 0 && grants[idx]) {
+          var g = grants[idx];
+          modalTitle.textContent = 'Edit Skema Hibah';
+          formCode.value = g.code;
+          formCat.value = g.cat;
+          formTitle.value = g.title;
+          formBudget.value = g.budget;
+          formDeadline.value = g.deadline;
+          formStatus.value = g.status;
+        } else {
+          modalTitle.textContent = 'Tambah Skema Hibah';
+          form.reset();
+          formIdx.value = '-1';
+        }
+        modal.hidden = false;
+      }
+
+      function closeFormModal() {
+        modal.hidden = true;
+      }
+
+      document.getElementById('btn-add-grant').addEventListener('click', function () { openFormModal(-1); });
+      document.getElementById('crud-close').addEventListener('click', closeFormModal);
+      document.getElementById('crud-cancel').addEventListener('click', closeFormModal);
+      document.getElementById('crud-backdrop').addEventListener('click', closeFormModal);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var idx = parseInt(formIdx.value, 10);
+        var entry = {
+          code: formCode.value.trim(),
+          title: formTitle.value.trim(),
+          cat: formCat.value,
+          budget: formBudget.value.trim(),
+          deadline: formDeadline.value.trim(),
+          status: formStatus.value
+        };
+        if (idx >= 0) {
+          grants[idx] = entry;
+        } else {
+          grants.unshift(entry);
+        }
+        closeFormModal();
+        updateStats();
+        renderTable();
+      });
+
+      filterCat.addEventListener('change', renderTable);
+      filterStatus.addEventListener('change', renderTable);
+      searchInput.addEventListener('input', renderTable);
+
+      updateStats();
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

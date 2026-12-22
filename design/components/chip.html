@@ -1,0 +1,45 @@
+<!-- Component: Chip (Feedback) -->
+
+<!-- Variant: Filter -->
+
+<div class="flex flex-wrap items-center gap-gutter-sm">
+      <!-- COMPONENT: chip-filter-selected -->
+      <button
+        data-component-id="chip-filter-selected"
+        data-component-type="chip"
+        data-component-variant="filter"
+        aria-pressed="true"
+        type="button"
+        class="inline-flex items-center rounded-full bg-primary px-gutter-md py-2 text-on-primary transition-colors duration-state-change ease-state-change"
+      >
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Semua</span>
+      </button>
+
+      <!-- COMPONENT: chip-filter -->
+      <button
+        data-component-id="chip-filter"
+        data-component-type="chip"
+        data-component-variant="filter"
+        aria-pressed="false"
+        type="button"
+        class="inline-flex items-center rounded-full border border-outline-variant bg-surface-card px-gutter-md py-2 text-on-surface-variant transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary"
+      >
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Penelitian</span>
+      </button>
+    </div>
+
+<!-- Variant: With Icon -->
+
+<div class="flex flex-wrap items-center gap-gutter-sm">
+      <!-- COMPONENT: chip-with-icon -->
+      <button
+        data-component-id="chip-with-icon"
+        data-component-type="chip"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-accent-container px-3 py-1.5 text-on-accent-container"
+      >
+        <span class="material-symbols-outlined text-title-md text-accent-text" aria-hidden="true">verified</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Penerimaan Hibah 2027 Dibuka</span>
+      </button>
+    </div>

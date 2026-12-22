@@ -1,0 +1,482 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Hibah — Hibah Riset Unggulan Perguruan Tinggi | LPPM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="523971e4e0439f5e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2942',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#011D35',
+        'primary-hover': '#19324B',
+        'accent': '#0D9488',
+        'on-accent': '#00201D',
+        'accent-container': '#F2FFFC',
+        'on-accent-container': '#005049',
+        'accent-text': '#006A61',
+        'accent-badge-bg': '#B3FFF3',
+        'surface': '#F8FAFC',
+        'on-surface': '#181C21',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#181C21',
+        'surface-subtle': '#EFF1F3',
+        'on-surface-variant': '#43474D',
+        'outline': '#74777E',
+        'outline-variant': '#E0E2EA',
+        'success': '#006A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#B3FFF3',
+        'on-success-container': '#003732',
+        'warning': '#795830',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#452B07',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Bar (Shell Parity with PortalLPPM) -->
+  <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface-card">
+    <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
+      <div class="flex h-16 lg:h-20 items-center justify-between gap-gutter-md">
+        <a href="../portal-lppm/PortalLPPM.html" class="flex items-center gap-3 shrink-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <div class="flex h-10 w-10 items-center justify-center rounded-md bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_balance</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary leading-none">LPPM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hidden sm:inline">Penelitian &amp; Pengabdian</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../portal-lppm/PortalLPPM.html#beranda" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change">Beranda</a>
+          <a href="../portal-lppm/PortalLPPM.html#hibah" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-accent py-1 transition-colors duration-state-change ease-state-change">Hibah</a>
+          <a href="../portal-lppm/PortalLPPM.html#berita" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change">Berita</a>
+          <a href="../portal-lppm/PortalLPPM.html#pengumuman" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change">Pengumuman</a>
+          <a href="../portal-lppm/PortalLPPM.html#profil" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change">Profil</a>
+          <a href="../portal-lppm/PortalLPPM.html#prodi" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change">Prodi</a>
+          <a href="../portal-lppm/PortalLPPM.html#fasilitas" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1 transition-colors duration-state-change ease-state-change">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#ajukan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden lg:inline-flex items-center justify-center gap-gutter-sm rounded-md bg-primary px-gutter-md py-2.5 text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Portal Usulan</span>
+          </a>
+          <button id="mobile-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-variant bg-surface-card text-primary hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu navigasi seluler">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-primary/50"></div>
+    <aside class="fixed inset-y-0 right-0 w-72 max-w-full bg-surface-card border-l border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Navigasi LPPM</span>
+          <button id="mobile-menu-close" type="button" aria-label="Tutup menu navigasi" class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-variant bg-surface-card text-primary hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Tautan seluler">
+          <a href="../portal-lppm/PortalLPPM.html#beranda" class="mobile-nav-link rounded-md px-3 py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-subtle">Beranda</a>
+          <a href="../portal-lppm/PortalLPPM.html#hibah" class="mobile-nav-link rounded-md px-3 py-2.5 font-label text-label-lg text-primary bg-primary-container">Hibah</a>
+          <a href="../portal-lppm/PortalLPPM.html#berita" class="mobile-nav-link rounded-md px-3 py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-subtle">Berita</a>
+          <a href="../portal-lppm/PortalLPPM.html#pengumuman" class="mobile-nav-link rounded-md px-3 py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-subtle">Pengumuman</a>
+          <a href="../portal-lppm/PortalLPPM.html#profil" class="mobile-nav-link rounded-md px-3 py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-subtle">Profil</a>
+          <a href="../portal-lppm/PortalLPPM.html#prodi" class="mobile-nav-link rounded-md px-3 py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-subtle">Prodi</a>
+          <a href="../portal-lppm/PortalLPPM.html#fasilitas" class="mobile-nav-link rounded-md px-3 py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-subtle">Fasilitas</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <main class="flex-1 py-section-sm lg:py-section-lg">
+    <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Contextual Back Navigation -->
+      <div>
+        <a href="../portal-lppm/PortalLPPM.html#hibah" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-accent-text hover:underline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke Daftar Hibah</span>
+        </a>
+      </div>
+
+      <!-- Grant Header Card -->
+      <section class="rounded-xl border border-outline-variant bg-surface-card p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md max-w-3xl">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="inline-flex items-center rounded-full bg-primary-container px-3 py-1 font-label text-label-sm text-on-primary-container">Penelitian</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center rounded-full bg-success-container px-3 py-1 font-label text-label-sm text-on-success-container">Buka</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">KODE: HIB-RUPT-2027</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary text-balance">
+              Hibah Riset Unggulan Perguruan Tinggi
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Pendanaan riset kompetitif multidisiplin yang diarahkan untuk menghasilkan publikasi ilmiah bereputasi internasional (Scopus Q1/Q2), kekayaan intelektual terdaftar, dan purwarupa berpotensi hilirisasi industri.
+            </p>
+          </div>
+
+          <!-- Primary & Secondary Actions -->
+          <div id="ajukan" class="flex flex-col sm:flex-row lg:flex-col gap-gutter-sm shrink-0 lg:w-64">
+            <button id="btn-ajukan-proposal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex w-full items-center justify-center gap-gutter-sm rounded-md bg-primary px-gutter-lg py-3 text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ajukan Proposal</span>
+            </button>
+            <a href="#dokumen-panduan" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex w-full items-center justify-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-card px-gutter-lg py-3 text-primary transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Dokumen Panduan</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Key Grant Metrics Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Plafon Dana Maksimal</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Rp 150.000.000</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Batas Akhir Unggah</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">28 Feb 2027</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Durasi Pelaksanaan</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">12 Bulan</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kuota Penerimaan</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">25 Judul</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Detail Grid: Left (Syarat Kelayakan + Dokumen Panduan) | Right (Timeline) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+          <!-- Syarat Kelayakan -->
+          <section class="rounded-lg border border-outline-variant bg-surface-card p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <span class="material-symbols-outlined text-headline-sm text-accent-text" aria-hidden="true">fact_check</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Syarat Kelayakan Pengusul</h2>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-accent-text shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Status Kepegawaian &amp; Jabatan Fungsional</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Ketua pengusul merupakan dosen tetap ber-NIDN/NIDK aktif dengan jabatan fungsional minimal Lektor dan berpendidikan doktor (S3) atau magister dengan rekam jejak riset setara.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-accent-text shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Rekam Jejak Publikasi</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Memiliki minimal 2 artikel terindeks Scopus/WoS atau jurnal nasional terakreditasi SINTA 2 dalam 3 tahun terakhir sebagai penulis pertama atau korespondensi.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-accent-text shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Komposisi Tim &amp; Keterlibatan Mahasiswa</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tim terdiri dari 2–4 dosen lintas program studi dan wajib melibatkan minimal 2 mahasiswa aktif program sarjana atau pascasarjana untuk tugas akhir.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-accent-text shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Target Luaran Wajib</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Menghasilkan minimal 1 artikel berstatus accepted/published pada jurnal Q1/Q2 serta 1 pendaftaran Hak Kekayaan Intelektual (Paten Sederhana atau Hak Cipta).</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-accent-text shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Bebas Tanggungan Laporan Hibah</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tidak memiliki tunggakan laporan akhir maupun luaran wajib dari skema pendanaan LPPM periode sebelumnya.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Dokumen Panduan & Template -->
+          <section id="dokumen-panduan" class="rounded-lg border border-outline-variant bg-surface-card p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <span class="material-symbols-outlined text-headline-sm text-accent-text" aria-hidden="true">folder_open</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Dokumen Panduan &amp; Template</h2>
+            </div>
+
+            <div class="divide-y divide-outline-variant">
+              <div class="py-gutter-md first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-headline-sm text-primary shrink-0 mt-0.5" aria-hidden="true">picture_as_pdf</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Buku Panduan Hibah Penelitian &amp; Abdimas 2027</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">PDF • 2,4 MB • Pembaruan 10 Des 2026</span>
+                  </div>
+                </div>
+                <button type="button" class="doc-download shrink-0 inline-flex items-center justify-center gap-gutter-xs rounded-md border border-outline-variant bg-surface px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>Unduh</span>
+                </button>
+              </div>
+
+              <div class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-headline-sm text-primary shrink-0 mt-0.5" aria-hidden="true">description</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Template Proposal Riset Unggulan (RUPT)</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">DOCX • 480 KB • Versi 2.1</span>
+                  </div>
+                </div>
+                <button type="button" class="doc-download shrink-0 inline-flex items-center justify-center gap-gutter-xs rounded-md border border-outline-variant bg-surface px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>Unduh</span>
+                </button>
+              </div>
+
+              <div class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-headline-sm text-primary shrink-0 mt-0.5" aria-hidden="true">table_chart</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Format RAB &amp; Justifikasi Anggaran SBM 2027</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">XLSX • 315 KB • Sesuai PMK</span>
+                  </div>
+                </div>
+                <button type="button" class="doc-download shrink-0 inline-flex items-center justify-center gap-gutter-xs rounded-md border border-outline-variant bg-surface px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>Unduh</span>
+                </button>
+              </div>
+
+              <div class="py-gutter-md last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-headline-sm text-primary shrink-0 mt-0.5" aria-hidden="true">assignment_turned_in</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Surat Pernyataan Ketua Pengusul &amp; Mitra</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">DOCX • 210 KB • Wajib Bermeterai</span>
+                  </div>
+                </div>
+                <button type="button" class="doc-download shrink-0 inline-flex items-center justify-center gap-gutter-xs rounded-md border border-outline-variant bg-surface px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>Unduh</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Timeline Seleksi & Pelaksanaan -->
+        <aside class="lg:col-span-5 rounded-lg border border-outline-variant bg-surface-card p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-headline-sm text-accent-text" aria-hidden="true">timeline</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Timeline Pelaksanaan</h2>
+          </div>
+
+          <ol class="flex flex-col gap-gutter-lg">
+            <li class="flex items-start gap-gutter-md">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success-container text-on-success-container font-label text-label-lg tabular-nums">1</div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Penerimaan Proposal</span>
+                  <span data-design-text-token="label-sm" class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container">Berlangsung</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-text tabular-nums">15 Januari – 28 Februari 2027</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pengunggahan berkas proposal dan persetujuan Dekan Fakultas melalui SIM-LPPM.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-gutter-md border-t border-outline-variant pt-gutter-md">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-label text-label-lg tabular-nums">2</div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Seleksi Administrasi &amp; Desk Evaluation</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">03 – 14 Maret 2027</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Penilaian substansi oleh dua reviewer independen sesuai klaster keilmuan.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-gutter-md border-t border-outline-variant pt-gutter-md">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-label text-label-lg tabular-nums">3</div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Seminar Paparan Proposal</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">17 – 22 Maret 2027</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Presentasi kelayakan metodologi dan rasionalisasi RAB bagi kandidat lolos desk.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-gutter-md border-t border-outline-variant pt-gutter-md">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-label text-label-lg tabular-nums">4</div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Penetapan Penerima &amp; Kontrak</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">02 April 2027</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Penandatanganan kontrak penelitian dan pencairan dana termin pertama (70%).</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-gutter-md border-t border-outline-variant pt-gutter-md">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-label text-label-lg tabular-nums">5</div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Monev &amp; Laporan Akhir</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Agustus &amp; Desember 2027</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Monitoring kemajuan, seminar hasil, dan validasi luaran untuk pencairan termin kedua (30%).</p>
+              </div>
+            </li>
+          </ol>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Institutional Footer (Shell Parity) -->
+  <footer class="bg-primary text-on-primary py-section-sm border-t border-primary-hover">
+    <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">
+        © 2026 LPPM Universitas. Seluruh hak cipta dilindungi undang-undang.
+      </p>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Gedung Riset Terpadu • lppm@universitas.ac.id</span>
+    </div>
+  </footer>
+
+  <!-- Toast Feedback for Download / Proposal Action -->
+  <div id="action-toast" hidden role="status" class="fixed bottom-4 right-4 z-50 rounded-lg border border-outline-variant bg-primary px-gutter-md py-3 text-on-primary flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg" class="font-label text-label-lg">Aksi berhasil diproses.</span>
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      function setDrawer(open) {
+        drawer.hidden = !open;
+        openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+
+      var toast = document.getElementById('action-toast');
+      var toastMsg = document.getElementById('toast-message');
+      var timer;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.hidden = true; }, 2800);
+      }
+
+      document.querySelectorAll('.doc-download').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Mengunduh dokumen panduan resmi LPPM...');
+        });
+      });
+
+      var ajukanBtn = document.getElementById('btn-ajukan-proposal');
+      if (ajukanBtn) {
+        ajukanBtn.addEventListener('click', function () {
+          showToast('Mengarahkan ke formulir pengajuan SIM-LPPM...');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
