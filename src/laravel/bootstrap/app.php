@@ -13,6 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        if (config('app.env') === 'production') {
+            $middleware->trustProxies(at: '*');
+        }
+
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
         ]);
